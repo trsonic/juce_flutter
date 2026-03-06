@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Cache JUCE
+        uses: actions/cache@v4
+        with:
+          path: example/build/_deps/juce-src
+          key: juce-8.0.12
+
+      - name: Build & embed
+        working-directory: example
+        run: ./build.sh build
+
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Cache JUCE
+        uses: actions/cache@v4
+        with:
+          path: example/build_win/_deps/juce-src
+          key: juce-8.0.12
+
+      - name: Build & embed
+        working-directory: example
+        run: .\build_win.ps1 build

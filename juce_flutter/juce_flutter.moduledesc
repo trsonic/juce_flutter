@@ -1,0 +1,13 @@
+ID:               juce_flutter
+vendor:           JahLion Hub
+version:          0.2.0
+name:             Flutter Embedding
+description:      Embed Flutter UIs in JUCE audio plugins and standalone apps.
+website:          https://github.com/trsonic/juce_flutter
+license:          MIT
+minimumCppStandard: 17
+
+dependencies:     juce_gui_basics juce_core
+
+OSXFrameworks:    Cocoa FlutterMacOS CoreMedia
+windowsLibs:     flutter_windows.dll

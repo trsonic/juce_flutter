@@ -1,0 +1,33 @@
+build/
+build_win/
+example/build/
+example/build_win/
+example/flutter_ui/build/
+example/flutter_ui/.dart_tool/
+example/flutter_ui/.packages
+example/flutter_ui/macos/Flutter/ephemeral/
+example/flutter_ui/windows/
+example/flutter_ui/.idea/
+example/flutter_ui/flutter_ui.iml
+.DS_Store
+.claude/
+
+# IDE
+.vscode/
+.idea/
+*.xcworkspace
+xcuserdata/
+compile_commands.json
+.cache/
+
+# Build artifacts
+*.o
+*.a
+*.dylib
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.obj
+*.vst3
